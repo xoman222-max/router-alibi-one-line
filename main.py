@@ -25,6 +25,10 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
+    with open(path, "rb") as f:
+        if f.read() != LINE.encode("utf-8"):
+            print("gate failed: entry.txt round-trip mismatch", file=sys.stderr)
+            return 1
     return 0
 
 
